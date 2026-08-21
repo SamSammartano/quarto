@@ -1,6 +1,12 @@
 ---
-title: "My First Quarto Document"
+title: "My Second Quarto Document"
 format: html
 ---
 
 ## My Header
+
+```{r}
+library(tidyverse)
+#| execute:  echo: false
+#| label: setup
+```
