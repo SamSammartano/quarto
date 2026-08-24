@@ -1,0 +1,45 @@
+---
+title: "Exploring Storms and Flights"
+author: "Samuel Sammartano"
+format: html
+execute:
+  echo: false
+---
+
+```{r}
+#| label: setup
+#| message: false
+library(tidyverse)
+library(nycflights13)
+```
+
+```{r}
+#| label: storms-plot
+storms |>
+  ggplot(aes(x = wind, y = pressure, color = category)) +
+  geom_point(alpha = 0.5) +
+  labs(
+    title = "Hurricane Wind Speed vs. Pressure",
+    subtitle = "Higher wind speeds are associated with lower atmospheric pressure",
+    x = "Maximum Sustained Wind Speed (knots)",
+    y = "Air Pressure (millibars)",
+    color = "Category"
+  ) +
+  theme_minimal()
+```
+
+```{r}
+#| label: flights-plot
+flights |>
+  drop_na(dep_delay) |>
+  filter(dep_delay > 0, dep_delay < 120) |>
+  ggplot(aes(x = dep_delay)) +
+  geom_histogram(binwidth = 5, fill = "steelblue", color = "white") +
+  labs(
+    title = "Distribution of Departure Delays",
+    subtitle = "NYC departures in 2013 with delays under 2 hours",
+    x = "Departure Delay (minutes)",
+    y = "Number of Flights"
+  ) +
+  theme_minimal()
+```
