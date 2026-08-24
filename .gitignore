@@ -1,1 +1,13 @@
-*_files
+# Quarto
+.quarto/
+*_files/
+*_cache/
+
+# R
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
