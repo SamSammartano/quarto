@@ -2,6 +2,7 @@
 .quarto/
 *_files/
 *_cache/
+analysis_cache
 
 # R
 .Rhistory
